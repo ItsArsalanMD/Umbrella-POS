@@ -1,0 +1,164 @@
+/** **************************************
+* Fonts: app
+*************************************** */
+@import '@fontsource-variable/dm-sans';
+
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow/600.css';
+@import '@fontsource/barlow/700.css';
+@import '@fontsource/barlow/800.css';
+
+/** **************************************
+* Plugins
+*************************************** */
+/* scrollbar */
+@import './components/scrollbar/styles.css';
+
+/* chart */
+@import './components/chart/styles.css';
+
+/** **************************************
+* Baseline
+*************************************** */
+html {
+  height: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+body,
+#root,
+#root__layout {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 100%;
+  flex-direction: column;
+  background-color: #f9fafb;
+}
+img {
+  max-width: 100%;
+  vertical-align: middle;
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: none;
+}
+input[type='number']::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+input[type='number']::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+/** **************************************
+* Focus Visibility
+*************************************** */
+*:focus-visible {
+  outline: 2px solid var(--mui-palette-primary-main, #1877f2);
+  outline-offset: 2px;
+}
+
+/* Remove duplicate focus outlines for MUI components that already have their own robust focus states. */
+.MuiInputBase-input:focus-visible,
+.MuiButtonBase-root:focus-visible,
+.MuiOutlinedInput-notchedOutline,
+.MuiSelect-select:focus-visible,
+.MuiAutocomplete-input:focus-visible,
+.MuiTableCell-root:focus-visible,
+.MuiTableRow-root:focus-visible {
+  outline: none !important;
+}
+
+/** **************************************
+* Print styles (A4 210mm & Thermal 80mm / 57mm)
+*************************************** */
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #1c252e !important;
+    color-scheme: light !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+  }
+
+  header,
+  nav,
+  aside,
+  .no-print,
+  .MuiDrawer-root,
+  [data-print-hide='true'] {
+    display: none !important;
+  }
+
+  /* When PrintDocumentModal or invoice-print-area is active, isolate printable document */
+  body.pos-print-active * {
+    visibility: hidden !important;
+  }
+
+  body.pos-print-active .pos-printable-sheet,
+  body.pos-print-active .pos-printable-sheet * {
+    visibility: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.pos-print-active .pos-printable-sheet {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #1c252e !important;
+  }
+
+  body.pos-print-active.pos-print-a4 .pos-printable-sheet {
+    width: 190mm !important;
+    max-width: 190mm !important;
+    padding: 8mm !important;
+    box-sizing: border-box !important;
+  }
+
+  body.pos-print-active.pos-print-80mm .pos-printable-sheet {
+    width: 76mm !important;
+    max-width: 76mm !important;
+    padding: 2mm !important;
+    box-sizing: border-box !important;
+  }
+
+  body.pos-print-active.pos-print-57mm .pos-printable-sheet {
+    width: 53mm !important;
+    max-width: 53mm !important;
+    padding: 1.5mm !important;
+    box-sizing: border-box !important;
+  }
+
+  .pos-printable-sheet svg,
+  .pos-printable-sheet img {
+    shape-rendering: crispEdges;
+    image-rendering: pixelated;
+  }
+
+  .pos-printable-sheet table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  .pos-printable-sheet tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}

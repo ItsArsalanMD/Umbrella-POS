@@ -1,0 +1,6 @@
+Copyright (c) 2026 Umbrella Intelligence Private Limited
+
+This software and associated documentation files (the "Software")
+are the exclusive property of Umbrella Intelligence Private Limited.
+
+Unauthorized use, reproduction, or distribution is strictly prohibited.

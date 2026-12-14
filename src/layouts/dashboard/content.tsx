@@ -1,0 +1,69 @@
+﻿/*
+ * Project: Umbrella-POS 
+ * Company: Umbrella Intelligence Private Limited
+ * Copyright (c) 2026 Umbrella Intelligence Private Limited
+ * All Rights Reserved.
+ *
+ * Unauthorized copying, distribution, or modification of this file
+ * is strictly prohibited.
+ *
+ * Developed by: Umbrella Intelligence Private Limited
+ * Date: 2026-04-15
+ */
+import type { Breakpoint } from '@mui/material/styles';
+import type { ContainerProps } from '@mui/material/Container';
+
+import { mergeClasses } from 'minimal-shared/utils';
+
+import Container from '@mui/material/Container';
+
+import { layoutClasses } from '../core/classes';
+
+// ----------------------------------------------------------------------
+
+export type DashboardContentProps = ContainerProps & {
+  layoutQuery?: Breakpoint;
+  disablePadding?: boolean;
+};
+
+export function DashboardContent({
+  sx,
+  children,
+  className,
+  disablePadding,
+  maxWidth = false,
+  layoutQuery = 'lg',
+  ...other
+}: DashboardContentProps) {
+  return (
+    <Container
+      className={mergeClasses([layoutClasses.content, className])}
+      maxWidth={maxWidth}
+      sx={[
+        (theme) => ({
+          display: 'flex',
+          flex: '1 1 auto',
+          flexDirection: 'column',
+          pt: 'var(--layout-dashboard-content-pt)',
+          pb: 'var(--layout-dashboard-content-pb)',
+          [theme.breakpoints.up(layoutQuery)]: {
+            px: 'var(--layout-dashboard-content-px)',
+          },
+          ...(disablePadding && {
+            p: {
+              xs: 0,
+              sm: 0,
+              md: 0,
+              lg: 0,
+              xl: 0,
+            },
+          }),
+        }),
+        ...(Array.isArray(sx) ? sx : [sx]),
+      ]}
+      {...other}
+    >
+      {children}
+    </Container>
+  );
+}
